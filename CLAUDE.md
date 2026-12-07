@@ -58,4 +58,4 @@ Rules are in `firestore.rules`. Only the `neighborhoods` collection is writable.
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on push to `main`. It builds the multi-stage `Dockerfile` (Node build → `dist/` served by a Caddy static-file server, see `Caddyfile.internal`), pushes the image to `ghcr.io/uoft-carte/toronto-neighbourhoods`, then SSHes into the production VM to `docker compose pull/up` the `neighbourhoods` service and runs a health check against the live URL. Deploy secrets (`DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`) are required repo secrets.
+`.github/workflows/deploy.yml` runs on push to `main`. It builds the multi-stage `Dockerfile` (Node build → `dist/` served by a Caddy static-file server, see `Caddyfile.internal`), pushes the image to `ghcr.io/carte-uoft/toronto-neighbourhoods`, then SSHes into the production VM to `docker compose pull/up` the `neighbourhoods` service and runs a health check against the live URL. Deploy secrets (`DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`) are required repo secrets.
